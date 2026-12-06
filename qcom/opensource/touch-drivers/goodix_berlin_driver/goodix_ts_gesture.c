@@ -402,7 +402,7 @@ static int gsx_m2468_ist(struct goodix_ts_core *cd,
 		       GESTURE_SINGLE_TAP : GESTURE_DOUBLE_TAP)))
 			break;
 		key = event.gesture_type == GOODIX_GESTURE_DOUBLE_TAP ?
-			KEY_NEXT_FAVORITE : KEY_WAKEUP;
+			KEY_NEXT_FAVORITE : KEY_STOP_RECORD;
 		/* Stock mz_gesture_report(value=2) emits a press/release pulse. */
 		input_report_key(cd->input_dev, key, 1);
 		input_sync(cd->input_dev);

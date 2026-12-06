@@ -1592,6 +1592,7 @@ static int goodix_ts_input_dev_config(struct goodix_ts_core *core_data)
 		input_set_abs_params(input_dev, ABS_MT_WIDTH_MAJOR,
 				     0, ts_bdata->panel_max_w, 0, 0);
 		input_set_capability(input_dev, EV_KEY, KEY_NEXT_FAVORITE);
+		input_set_capability(input_dev, EV_KEY, KEY_STOP_RECORD);
 		input_set_capability(input_dev, EV_KEY, GOODIX_M2468_FOD_KEY);
 	}
 #ifdef INPUT_TYPE_B_PROTOCOL
