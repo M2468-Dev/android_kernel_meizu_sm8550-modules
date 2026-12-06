@@ -238,6 +238,7 @@ msm_drm-$(CONFIG_DRM_MSM_DSI) += dsi/dsi_phy.o \
 				 dsi/dsi_display_test.o \
 				 meizu/m2468_display_adfr.o \
 				 meizu/m2468_display_brightness.o \
+				 meizu/m2468_display_esd.o \
 				 meizu/m2468_display_hbm.o
 
 msm_drm-$(CONFIG_DSI_PARSER) += dsi/dsi_parser.o

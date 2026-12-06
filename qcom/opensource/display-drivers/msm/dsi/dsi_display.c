@@ -16,6 +16,7 @@
 #include "dsi_display.h"
 #include "dsi_panel.h"
 #include "../meizu/m2468_display_adfr.h"
+#include "../meizu/m2468_display_esd.h"
 #include "dsi_ctrl.h"
 #include "dsi_ctrl_hw.h"
 #include "dsi_drm.h"
@@ -674,8 +675,8 @@ static void dsi_display_parse_te_data(struct dsi_display *display)
 	display->te_source = val;
 }
 
-static void dsi_display_set_cmd_tx_ctrl_flags(struct dsi_display *display,
-		struct dsi_cmd_desc *cmd)
+void dsi_display_set_cmd_tx_ctrl_flags(struct dsi_display *display,
+				       struct dsi_cmd_desc *cmd)
 {
 	struct dsi_display_ctrl *ctrl, *m_ctrl;
 	struct mipi_dsi_msg *msg = &cmd->msg;
@@ -856,7 +857,10 @@ static int dsi_display_status_reg_read(struct dsi_display *display)
 		}
 	}
 
-	rc = dsi_display_validate_status(m_ctrl, display);
+	if (display->panel->esd_config.m2468_esd_check)
+		rc = m2468_display_check_esd(display, m_ctrl->ctrl);
+	else
+		rc = dsi_display_validate_status(m_ctrl, display);
 	if (rc <= 0) {
 		DSI_ERR("[%s] read status failed on master,rc=%d\n",
 		       display->name, rc);

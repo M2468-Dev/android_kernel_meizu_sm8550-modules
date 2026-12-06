@@ -692,6 +692,9 @@ int dsi_display_set_backlight(struct drm_connector *connector,
 int dsi_display_check_status(struct drm_connector *connector, void *display,
 				bool te_check_override);
 
+void dsi_display_set_cmd_tx_ctrl_flags(struct dsi_display *display,
+				       struct dsi_cmd_desc *cmd);
+
 /**
  * dsi_display_cmd_transfer() - transfer command to the panel
  * @connector:          Pointer to drm connector structure

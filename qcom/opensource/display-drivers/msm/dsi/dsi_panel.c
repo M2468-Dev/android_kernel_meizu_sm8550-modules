@@ -3606,6 +3606,8 @@ static int dsi_panel_parse_esd_config(struct dsi_panel *panel)
 	}
 
 	if (panel->esd_config.status_mode == ESD_MODE_REG_READ) {
+		esd_config->m2468_esd_check = m2468_display_panel_supported(panel) &&
+			utils->read_bool(utils->data, "xjmz,display-xjmz-esd-check-enabled");
 		rc = dsi_panel_parse_esd_reg_read_configs(panel);
 		if (rc) {
 			DSI_ERR("failed to parse esd reg read mode params, rc=%d\n",
