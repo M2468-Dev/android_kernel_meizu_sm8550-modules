@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+obj-m += meizu_charger_thermal.o
+obj-m += meizu_thermal_compat.o
+obj-m += mz_thermal_virtual.o
