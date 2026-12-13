@@ -5,17 +5,26 @@
 #include <linux/mutex.h>
 #include <linux/string.h>
 #include <linux/thermal.h>
+#include <soc/qcom/dcvs.h>
 
 struct meizu_cooling_device {
 	const char *name;
 	unsigned long max_state;
 	unsigned long state;
+	int (*set_level)(unsigned int level);
 	struct thermal_cooling_device *cdev;
 };
 
 static struct meizu_cooling_device cooling_devices[] = {
+	/* Stock thermal-engine-v2 sends DCVS requests to cooling_device0. */
+	{
+		.name = "thermal-dcvs",
+		.max_state = MEIZU_DCVS_MAX_LEVEL,
+#ifdef CONFIG_MEIZU_THERMAL_DCVS
+		.set_level = qcom_dcvs_set_thermal_level,
+#endif
+	},
 	{ .name = "thermal-boost", .max_state = 16, .state = 1 },
-	{ .name = "thermal-dcvs", .max_state = 20, .state = 0 },
 };
 
 static int meizu_get_max_state(struct thermal_cooling_device *cdev, unsigned long *state)
@@ -37,9 +46,15 @@ static int meizu_get_cur_state(struct thermal_cooling_device *cdev, unsigned lon
 static int meizu_set_cur_state(struct thermal_cooling_device *cdev, unsigned long state)
 {
 	struct meizu_cooling_device *cooling = cdev->devdata;
+	int ret;
 
 	if (state > cooling->max_state)
 		return -EINVAL;
+	if (cooling->set_level) {
+		ret = cooling->set_level(state);
+		if (ret)
+			return ret;
+	}
 	WRITE_ONCE(cooling->state, state);
 	return 0;
 }
@@ -162,6 +177,9 @@ static void __exit meizu_thermal_compat_exit(void)
 
 	for (i = ARRAY_SIZE(cooling_devices) - 1; i >= 0; i--)
 		thermal_cooling_device_unregister(cooling_devices[i].cdev);
+#ifdef CONFIG_MEIZU_THERMAL_DCVS
+	qcom_dcvs_set_thermal_level(0);
+#endif
 	device_unregister(cpu_temp);
 	device_unregister(thermal_log);
 	class_destroy(meizu_class);
