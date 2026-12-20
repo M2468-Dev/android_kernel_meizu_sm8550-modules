@@ -2180,9 +2180,6 @@ static irqreturn_t cs35l43_irq(int irq, void *data)
 		cs35l43_reg_write(cs35l43->regmap, CS35L43_IRQ1_EINT_3,
 				CS35L43_DSP1_STRM_ARB_ERR_EINT1_MASK);
 		cs35l43_log_dsp_err(cs35l43);
-
-		if (!mutex_is_locked(&cs35l43->err_lock))
-			queue_work(cs35l43->err_wq, &cs35l43->err_work);
 	}
 
 	ret = IRQ_HANDLED;
